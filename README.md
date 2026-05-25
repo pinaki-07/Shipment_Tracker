@@ -1,70 +1,339 @@
-# Getting Started with Create React App
+# 🚛 Shipment Tracker — Real-Time Logistics Marketplace
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack logistics marketplace platform built with **Spring Boot** and **React.js**, enabling shippers to post freight loads, carriers to bid on them, and customers to track shipments in real-time using WebSocket technology.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📋 Table of Contents
 
-### `npm start`
+- [About the Project](#about-the-project)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Getting Started](#getting-started)
+- [API Endpoints](#api-endpoints)
+- [WebSocket Architecture](#websocket-architecture)
+- [Database Schema](#database-schema)
+- [Project Structure](#project-structure)
+- [Author](#author)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🎯 About the Project
 
-### `npm test`
+Shipment Tracker is a dual-sided logistics marketplace that solves two major problems in the freight industry:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Shippers** struggle to find reliable carriers quickly
+2. **End customers** have no visibility into their shipment location
 
-### `npm run build`
+This platform connects shippers and carriers through a bidding system and provides real-time GPS tracking via WebSockets.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## ✨ Features
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Shipper
+- ✅ Register and login with JWT authentication
+- ✅ Post new shipment with origin, destination, cargo details
+- ✅ View all bids received from carriers
+- ✅ Accept best bid — automatically rejects all others
+- ✅ Track shipment live on map
 
-### `npm run eject`
+### Carrier
+- ✅ Browse all open shipment loads
+- ✅ Place competitive bids
+- ✅ Send real-time GPS location updates
+- ✅ Update delivery status
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Customer
+- ✅ Track shipment using tracking ID
+- ✅ View live truck location on map
+- ✅ See delivery progress steps
+- ✅ No login required for tracking
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🛠️ Tech Stack
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Backend
+| Technology | Purpose |
+|-----------|---------|
+| Java 21 | Core programming language |
+| Spring Boot 4.x | Backend framework |
+| Spring Security | JWT authentication |
+| Spring WebSocket | Real-time GPS tracking |
+| Spring Data JPA | Database ORM |
+| MySQL | Primary database |
+| JWT (jjwt 0.11.5) | Token based auth |
 
-## Learn More
+### Frontend
+| Technology | Purpose |
+|-----------|---------|
+| React.js | UI framework |
+| React Router | Page navigation |
+| Axios | HTTP client |
+| Leaflet Maps | Live tracking map |
+| STOMP.js | WebSocket client |
+| SockJS | WebSocket fallback |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🏗️ Architecture
 
-### Code Splitting
+```
+┌─────────────────────────────────────────┐
+│           React Frontend                 │
+│  Landing → Login → Dashboard → Tracking  │
+└──────────────┬──────────────────────────┘
+               │ REST APIs + WebSocket
+┌──────────────▼──────────────────────────┐
+│         Spring Boot Backend              │
+│  Auth → Shipment → Bid → Tracking        │
+└──────────────┬──────────────────────────┘
+               │ JPA
+┌──────────────▼──────────────────────────┐
+│              MySQL Database              │
+│  users, shipments, bids, location_pings  │
+└─────────────────────────────────────────┘
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### WebSocket Flow
+```
+Carrier sends GPS ping
+        ↓
+POST /api/track/location
+        ↓
+Spring Boot receives ping
+        ↓
+Saves to DB + Broadcasts to WebSocket topic
+        ↓
+/topic/track/{shipmentId}
+        ↓
+Shipper/Customer sees live truck on map
+```
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🚀 Getting Started
 
-### Making a Progressive Web App
+### Prerequisites
+- Java 21
+- MySQL 8.x
+- Node.js 18+
+- Maven 3.x
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Backend Setup
 
-### Advanced Configuration
+**Step 1 — Clone the repository**
+```bash
+git clone https://github.com/yourusername/shipment-tracker.git
+cd shipment-tracker
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+**Step 2 — Create MySQL database**
+```sql
+CREATE DATABASE shipment_db;
+```
 
-### Deployment
+**Step 3 — Configure application.properties**
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/shipment_db
+spring.datasource.username=root
+spring.datasource.password=YOUR_PASSWORD
+jwt.secret=YOUR_SECRET_KEY_MIN_32_CHARS
+jwt.expiration=86400000
+server.port=8080
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+**Step 4 — Run Spring Boot**
+```bash
+mvn spring-boot:run
+```
 
-### `npm run build` fails to minify
+Backend runs on → http://localhost:8080
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Frontend Setup
+
+**Step 1 — Go to frontend folder**
+```bash
+cd shipment-tracker-ui
+```
+
+**Step 2 — Install dependencies**
+```bash
+npm install
+```
+
+**Step 3 — Run React app**
+```bash
+npm start
+```
+
+Frontend runs on → http://localhost:3000
+
+---
+
+## 📡 API Endpoints
+
+### Auth
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|--------|
+| POST | /api/auth/register | Register user | Public |
+| POST | /api/auth/login | Login user | Public |
+
+### Shipments
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|--------|
+| POST | /api/shipments/create | Create shipment | Shipper |
+| GET | /api/shipments/open | Get open shipments | Carrier |
+| GET | /api/shipments/mine | Get my shipments | Shipper |
+| PUT | /api/shipments/{id}/status | Update status | Authenticated |
+
+### Bids
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|--------|
+| POST | /api/bids/place | Place a bid | Carrier |
+| GET | /api/bids/shipment/{id} | Get bids | Shipper |
+| PUT | /api/bids/{id}/accept | Accept bid | Shipper |
+
+### Tracking
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|--------|
+| GET | /api/track/{trackingId} | Track shipment | Public |
+| POST | /api/track/location | Send GPS ping | Carrier |
+| GET | /api/track/location/{id} | Get last location | Public |
+
+---
+
+## 🔌 WebSocket Architecture
+
+The real-time tracking uses **STOMP over WebSocket**:
+
+```
+WebSocket Endpoint: ws://localhost:8080/ws
+
+Subscribe to track shipment:
+/topic/track/{shipmentId}
+
+Send GPS location:
+POST /api/track/location
+{
+  "shipmentId": 1,
+  "latitude": 28.6139,
+  "longitude": 77.2090
+}
+```
+
+No polling needed — server pushes location updates instantly to all subscribed clients!
+
+---
+
+## 📊 Database Schema
+
+```
+users
+├── id (PK)
+├── fullName
+├── email (unique)
+├── password (encrypted)
+└── role (SHIPPER/CARRIER)
+
+shipments
+├── id (PK)
+├── origin
+├── destination
+├── cargoWeight
+├── cargoType
+├── budget
+├── status (OPEN/AWAITING_PICKUP/IN_TRANSIT/DELIVERED)
+├── trackingId (unique UUID)
+├── shipper_id (FK → users)
+└── assigned_carrier_id (FK → users)
+
+bids
+├── id (PK)
+├── quotedPrice
+├── status (PENDING/ACCEPTED/REJECTED)
+├── carrier_id (FK → users)
+└── shipment_id (FK → shipments)
+
+location_pings
+├── id (PK)
+├── latitude
+├── longitude
+├── timestamp
+└── shipment_id (FK → shipments)
+```
+
+---
+
+## 🔐 Security
+
+- JWT token based authentication
+- Stateless session management
+- Role based access control
+- CORS configured for React frontend
+- Passwords encrypted with BCrypt
+
+---
+
+## 📁 Project Structure
+
+```
+shipment-tracker/
+├── src/main/java/com/example/demo/
+│   ├── configuration/
+│   │   ├── SecurityConfig.java
+│   │   ├── JwtFilter.java
+│   │   ├── WebSocketConfig.java
+│   │   └── CorsConfig.java
+│   ├── Entities/
+│   │   ├── User.java
+│   │   ├── Shipment.java
+│   │   ├── Bid.java
+│   │   └── LocationPing.java
+│   ├── enums/
+│   │   ├── Role.java
+│   │   ├── ShipmentStatus.java
+│   │   └── BidStatus.java
+│   ├── repository/
+│   ├── service/
+│   ├── controller/
+│   ├── dto/
+│   └── util/
+│       └── JwtUtil.java
+│
+└── shipment-tracker-ui/
+    ├── src/
+    │   ├── Pages/
+    │   │   ├── LandingPage.js
+    │   │   ├── Login.js
+    │   │   ├── Register.js
+    │   │   ├── ShipperDashboard.js
+    │   │   ├── CarrierDashboard.js
+    │   │   └── TrackingPage.js
+    │   ├── Services/
+    │   │   ├── api.js
+    │   │   └── websocket.js
+    │   └── App.js
+    └── package.json
+```
+
+---
+
+## 👨‍💻 Author
+
+**Your Name**
+- GitHub: [@yourusername](https://github.com/yourusername)
+- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
+
+---
+
+## 📝 Internship Project
+
+This project was built as part of the **Infotact Technical Internship Program**
+focusing on Java Spring Boot microservices and React.js frontend development.
+
+---
+
+⭐ Star this repo if you found it helpful!
