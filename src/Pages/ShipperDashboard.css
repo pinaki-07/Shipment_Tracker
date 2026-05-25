@@ -1,0 +1,108 @@
+.dash-page { min-height: 100vh; background: #f1f5f9; }
+.dash-nav {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.brand { font-size: 16px; font-weight: 600; color: #1e3a8a; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.welcome { font-size: 13px; color: #64748b; }
+.role-pill {
+  font-size: 11px; padding: 3px 10px;
+  border-radius: 20px; font-weight: 500;
+}
+.shipper-pill { background: #dbeafe; color: #1e40af; }
+.logout-btn {
+  padding: 6px 14px; background: transparent;
+  border: 1px solid #e2e8f0; border-radius: 8px;
+  font-size: 12px; color: #64748b; cursor: pointer;
+}
+.logout-btn:hover { background: #f8fafc; }
+.dash-body { padding: 24px 32px; max-width: 1000px; margin: 0 auto; }
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 24px;
+}
+.stat-card {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 12px; padding: 16px;
+}
+.stat-label { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+.stat-val { font-size: 28px; font-weight: 600; color: #1e293b; }
+.stat-val.transit { color: #2563eb; }
+.stat-val.open { color: #16a34a; }
+.stat-val.delivered { color: #64748b; }
+.section-hd {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 16px;
+  font-size: 15px; font-weight: 600; color: #1e293b;
+}
+.add-btn {
+  padding: 8px 16px; background: #eff6ff;
+  color: #1e40af; border: 1px solid #bfdbfe;
+  border-radius: 8px; font-size: 13px; cursor: pointer;
+}
+.form-card {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 12px; padding: 20px; margin-bottom: 16px;
+}
+.form-card h3 { font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fld { display: flex; flex-direction: column; gap: 5px; }
+.fld label { font-size: 12px; color: #475569; font-weight: 500; }
+.fld input {
+  padding: 9px 12px; border: 1px solid #e2e8f0;
+  border-radius: 8px; font-size: 13px; color: #1e293b; outline: none;
+}
+.fld input:focus { border-color: #1e3a8a; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+.btn-cancel {
+  padding: 9px 20px; background: transparent;
+  border: 1px solid #e2e8f0; border-radius: 8px;
+  font-size: 13px; cursor: pointer; color: #64748b;
+}
+.btn-submit {
+  padding: 9px 20px; background: #1e3a8a;
+  color: #fff; border: none; border-radius: 8px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.shipment-card {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 12px; padding: 16px; margin-bottom: 12px;
+}
+.sc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.sc-route { font-size: 15px; font-weight: 600; color: #1e293b; margin-bottom: 4px; }
+.sc-meta { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+.sc-tid { font-size: 11px; color: #94a3b8; }
+.sc-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+.b-open { background: #dcfce7; color: #16a34a; }
+.b-transit { background: #dbeafe; color: #2563eb; }
+.b-wait { background: #fef9c3; color: #ca8a04; }
+.b-done { background: #f1f5f9; color: #64748b; }
+.track-btn {
+  font-size: 11px; color: #2563eb; background: none;
+  border: none; cursor: pointer; font-weight: 500;
+}
+.bids-section { margin-top: 14px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+.view-bids-btn {
+  font-size: 12px; padding: 6px 14px; background: #f8fafc;
+  border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer;
+  color: #475569; margin-bottom: 10px;
+}
+.bid-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid #f8fafc;
+}
+.bid-carrier { font-size: 13px; color: #1e293b; flex: 1; }
+.bid-price { font-size: 13px; font-weight: 600; color: #16a34a; }
+.accept-btn {
+  padding: 5px 14px; background: #1e3a8a; color: #fff;
+  border: none; border-radius: 6px; font-size: 12px; cursor: pointer;
+}
+.loading, .empty {
+  text-align: center; padding: 40px;
+  color: #94a3b8; font-size: 14px;
+}

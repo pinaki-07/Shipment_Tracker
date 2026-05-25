@@ -1,0 +1,73 @@
+.tracking-page { min-height: 100vh; background: #f1f5f9; }
+.track-nav {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px; background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.track-id-display {
+  font-size: 13px; color: #64748b;
+  font-family: monospace;
+}
+.track-body { padding: 24px 32px; max-width: 900px; margin: 0 auto; }
+.track-loading {
+  display: flex; align-items: center;
+  justify-content: center; height: 100vh;
+  font-size: 16px; color: #64748b;
+}
+.track-info-card {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 12px; padding: 20px; margin-bottom: 20px;
+}
+.route-display {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+}
+.city { font-size: 22px; font-weight: 700; color: #1e3a8a; }
+.arrow { font-size: 20px; color: #94a3b8; }
+.cargo-meta { font-size: 13px; color: #64748b; margin-bottom: 6px; }
+.carrier-info { font-size: 13px; color: #475569; }
+.progress-bar {
+  display: flex; align-items: center;
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  position: relative;
+}
+.progress-step {
+  display: flex; flex-direction: column;
+  align-items: center; flex: 1; position: relative;
+}
+.pdot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid #e2e8f0;
+  background: #fff; margin-bottom: 8px; z-index: 1;
+}
+.pdot.done { background: #16a34a; border-color: #16a34a; }
+.pdot.now {
+  background: #2563eb; border-color: #2563eb;
+  box-shadow: 0 0 0 4px #dbeafe;
+}
+.pline {
+  position: absolute; top: 7px; left: 50%; right: -50%;
+  height: 2px; background: #e2e8f0; z-index: 0;
+}
+.pline.done { background: #16a34a; }
+.plabel { font-size: 11px; color: #64748b; text-align: center; }
+.live-tag {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #16a34a; margin-bottom: 16px;
+  font-weight: 500;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #16a34a;
+  animation: blink 1.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.map-container { margin-bottom: 16px; border-radius: 12px; overflow: hidden; }
+.location-info { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.loc-card {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 10px; padding: 14px;
+}
+.loc-label { font-size: 11px; color: #64748b; margin-bottom: 4px; }
+.loc-val { font-size: 15px; font-weight: 600; color: #1e293b; font-family: monospace; }
